@@ -9,7 +9,7 @@ OUT_PATH = os.environ.get("OUT_PATH", "assets/tech-stack.svg")
 SIMPLE_ICONS = "https://cdn.jsdelivr.net/npm/simple-icons@16.31.0"
 
 CATEGORIES = [
-    ("Linguagens e Frameworks", ["python", "django", "go", "typescript", "react", "nodedotjs"]),
+    ("Linguagens e Frameworks", ["python", "django", "go", "typescript", "react", "nodedotjs", "nestjs"]),
     ("Dados e Infraestrutura", ["postgresql", "redis", "docker", "nginx", "githubactions", "amazonaws"]),
     ("Sistemas Operacionais", ["archlinux", "ubuntu", "fedora", "linux"]),
     ("Ferramentas", ["git", "postman", "notion", "obsidian", "telegram"]),

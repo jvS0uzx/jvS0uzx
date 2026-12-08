@@ -52,9 +52,10 @@ MACHINE = [
     ("editor", "nvim"),
 ]
 ABOUT = [
-    ("cargo", "desenvolvedor full stack"),
+    ("cargo", "desenvolvedor full stack jr"),
+    ("empresa", "horizon · fábrica de software"),
     ("foco", "backend, automação e infra self-hosted"),
-    ("stack", "go, python, typescript, postgres, docker, aws"),
+    ("stack", "nestjs, typescript, python, go, sql, docker, agentes"),
 ]
 
 STATS_QUERY = """
@@ -255,7 +256,7 @@ def build_hero(stats, now):
     )
     body = "\n  ".join(parts)
 
-    return f'''<svg width="{W}" height="{H}" viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Terminal com fastfetch: Fedora Linux 44, KDE Plasma, desenvolvedor full stack com foco em backend, automação e infra self-hosted">
+    return f'''<svg width="{W}" height="{H}" viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Terminal com fastfetch: Fedora Linux 44, KDE Plasma, desenvolvedor full stack na Horizon com foco em backend, automação e infra self-hosted">
   <defs>
     <clipPath id="window"><rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="12"/></clipPath>
     <linearGradient id="border" x1="0" y1="0" x2="1" y2="1">

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/hero.svg" alt="Terminal kitty rodando fastfetch: Fedora Linux 44 com KDE Plasma, desenvolvedor full stack com foco em backend, automação e infra self-hosted" width="100%" />
+  <img src="assets/hero.svg" alt="Terminal kitty rodando fastfetch: Fedora Linux 44 com KDE Plasma, desenvolvedor full stack na Horizon com foco em backend, automação e infra self-hosted" width="100%" />
 </p>
 
 <br>
