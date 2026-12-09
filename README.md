@@ -47,6 +47,10 @@
   &nbsp;&nbsp;
   <img src="assets/badges/introduction-to-modern-ai.png" alt="Badge Cisco Networking Academy: Introduction to Modern AI, set/2025" width="120" />
 </p>
+<p align="center">
+  <img src="https://img.shields.io/badge/AWS_Skill_Builder-Technical_Essentials_%C2%B7_10%2F2026-FF9900?style=for-the-badge&labelColor=232F3E" alt="AWS Skill Builder: AWS Technical Essentials, 10/2026" />
+  <img src="https://img.shields.io/badge/Ada_%C2%B7_Santander_Tech%2B-Back--End_%C2%B7_12%2F2024-EC0000?style=for-the-badge&labelColor=000000" alt="Ada e Santander Tech+: Back-End, 12/2024" />
+</p>
 
 <br>
 
