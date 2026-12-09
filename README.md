@@ -40,6 +40,18 @@
 
 ---
 
+<h3 align="center">Certificações</h3>
+
+<p align="center">
+  <img src="assets/badges/linux-essentials.png" alt="Badge Cisco Networking Academy: Linux Essentials, set/2026" width="120" />
+  &nbsp;&nbsp;
+  <img src="assets/badges/introduction-to-modern-ai.png" alt="Badge Cisco Networking Academy: Introduction to Modern AI, set/2025" width="120" />
+</p>
+
+<br>
+
+---
+
 <h3 align="center">Contato</h3>
 
 <p align="center">
