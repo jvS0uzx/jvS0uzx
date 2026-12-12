@@ -1,74 +1,44 @@
-<p align="center">
-  <img src="assets/hero.svg" alt="Terminal kitty rodando fastfetch: Fedora Linux 44 com KDE Plasma, desenvolvedor full stack na Horizon com foco em backend, automação e infra self-hosted" width="100%" />
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+  <img src="assets/hero-light.svg" width="100%" alt="João Vitor Souza, desenvolvedor full stack na Horizon. Diagrama do DockKeeper: VPS monitoradas e o dockkeeper_collector enviam dados para a API em Go, que grava no PostgreSQL, transmite logs ao painel por SSE e dispara alertas; o docdrift e o GitHub Actions cuidam do CI, com a release e o estado do CI de cada projeto.">
+</picture>
 </p>
 
-<br>
-
----
-
-<h3 align="center">Projetos</h3>
-
-<p align="center">
-  <a href="https://github.com/jvS0uzx?tab=repositories">
-    <img src="assets/projects.svg" alt="DockKeeper, dockkeeper_collector e docdrift, com status do último CI, release mais recente e último push" width="100%" />
-  </a>
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/intro-dark.svg">
+  <img src="assets/intro-light.svg" width="100%" alt="Full stack na Horizon, com NestJS, TypeScript e agentes. De 4 horas para segundos nos relatórios da Veloci. DockKeeper e docdrift, em código aberto.">
+</picture>
 </p>
 
-<br>
-
----
-
-<h3 align="center">Tecnologias e Ferramentas</h3>
-
 <p align="center">
-  <img src="assets/tech-stack.svg" alt="Tecnologias agrupadas por categoria" />
+  <a href="https://github.com/jvS0uzx/dock_keeper"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repo-dockkeeper-dark.svg"><img src="assets/repo-dockkeeper-light.svg" height="46" alt="Repositório DockKeeper"></picture></a>
+  <a href="https://github.com/jvS0uzx/docdrift"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repo-docdrift-dark.svg"><img src="assets/repo-docdrift-light.svg" height="46" alt="Repositório docdrift"></picture></a>
 </p>
 
-<br>
-
----
-
-<h3 align="center">Contribuições</h3>
-
-<p align="center">
-  <img src="assets/contributions.png" alt="Gráfico isométrico de contribuições no GitHub" width="100%" />
-  <br>
-  <img src="assets/private-contributions.svg" alt="Contribuições feitas em repositórios privados" />
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg">
+  <img src="assets/stack-light.svg" width="100%" alt="Stack por camada, com onde uso cada tecnologia: Go, Python, TypeScript e SQL; NestJS, Django, Celery e Node.js; React, React Native e Astro; PostgreSQL e Redis; Docker, Nginx, GitHub Actions, Linux e AWS; Git, Obsidian, Claude Code e Postman.">
+</picture>
 </p>
 
-<br>
-
----
-
-<h3 align="center">Certificações</h3>
-
-<p align="center">
-  <img src="assets/badges/linux-essentials.png" alt="Badge Cisco Networking Academy: Linux Essentials, set/2026" width="120" />
-  &nbsp;&nbsp;
-  <img src="assets/badges/introduction-to-modern-ai.png" alt="Badge Cisco Networking Academy: Introduction to Modern AI, set/2025" width="120" />
-</p>
-<p align="center">
-  <img src="https://img.shields.io/badge/AWS_Skill_Builder-Technical_Essentials_%C2%B7_10%2F2026-FF9900?style=for-the-badge&labelColor=232F3E" alt="AWS Skill Builder: AWS Technical Essentials, 10/2026" />
-  <img src="https://img.shields.io/badge/Ada_%C2%B7_Santander_Tech%2B-Back--End_%C2%B7_12%2F2024-EC0000?style=for-the-badge&labelColor=000000" alt="Ada e Santander Tech+: Back-End, 12/2024" />
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/contributions-dark.svg">
+  <img src="assets/contributions-light.svg" width="100%" alt="Contribuições no GitHub nos últimos 12 meses, com uma barra por semana.">
+</picture>
 </p>
 
-<br>
-
----
-
-<h3 align="center">Contato</h3>
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/certs-dark.svg">
+  <img src="assets/certs-light.svg" width="100%" alt="Certificações: Cisco Linux Essentials (set/2026), Cisco Introduction to Modern AI (set/2025), AWS Technical Essentials (out/2026) e Santander Tech+ Back-End (dez/2024).">
+</picture>
+</p>
 
 <p align="center">
-  <a href="https://jvs0uzx.github.io">
-    <img src="https://img.shields.io/badge/Site-000000?style=for-the-badge&logo=githubpages&logoColor=white" alt="Site"/>
-  </a>
-  <a href="https://github.com/jvS0uzx">
-    <img src="https://img.shields.io/badge/GitHub-000000?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/>
-  </a>
-  <a href="mailto:joaovitordev.py@gmail.com">
-    <img src="https://img.shields.io/badge/Gmail-000000?style=for-the-badge&logo=gmail&logoColor=EA4335" alt="Gmail"/>
-  </a>
-  <a href="https://www.linkedin.com/in/joaovitorbomfimsouza">
-    <img src="https://img.shields.io/badge/LinkedIn-000000?style=for-the-badge&logo=linkedin&logoColor=0A66C2" alt="LinkedIn"/>
-  </a>
+  <a href="https://www.linkedin.com/in/joaovitorbomfimsouza"><img src="assets/contact-linkedin.svg" height="48" alt="LinkedIn"></a>
+  <a href="mailto:joaovitordev.py@gmail.com"><img src="assets/contact-email.svg" height="48" alt="E-mail"></a>
 </p>
