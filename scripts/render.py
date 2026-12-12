@@ -106,11 +106,23 @@ def document(width, height, label, body, fonts, extra_css="", defs="", display_t
     )
 
 
-def shadow(t, dy=8, blur=10):
+# Sombra desenhada com dois retângulos: num SVG animado, um <filter> é recalculado a cada quadro e
+# travava o README em celular intermediário.
+def drop(x, y, w, h, rx, color, opacity, dy=8):
     return (
-        f'<filter id="sh" x="-20%" y="-30%" width="140%" height="190%"><feDropShadow dx="0" dy="{dy}" '
-        f'stdDeviation="{blur}" flood-color="{t["shadow"]}" flood-opacity="{t["shadow_op"]}"/></filter>'
+        f'<rect x="{x - 1:.1f}" y="{y + dy / 2:.1f}" width="{w + 2:.1f}" height="{h:.1f}" rx="{rx + 1:.1f}" '
+        f'fill="{color}" fill-opacity="{opacity * 0.5:.2f}"/>'
+        f'<rect x="{x - 3:.1f}" y="{y + dy:.1f}" width="{w + 6:.1f}" height="{h:.1f}" rx="{rx + 3:.1f}" '
+        f'fill="{color}" fill-opacity="{opacity * 0.25:.2f}"/>'
     )
+
+
+# As animações param depois disso: SVG parado não custa nada para o navegador.
+PLAY_SECONDS = 12
+
+
+def times(duration):
+    return max(1, round(PLAY_SECONDS / duration))
 
 
 def pill(t, x, y, label, size=11, font=MONO, stroke=None, color=None):
@@ -234,8 +246,9 @@ def node(t, n, projects, now):
     repo = projects.get(n.get("repo"))
     edge = t["line"] if "repo" in n else t["stroke"]
     out = [
+        drop(x, y, CW, h, 16, t["shadow"], t["shadow_op"], 10),
         f'<rect x="{x}" y="{y}" width="{CW}" height="{h}" rx="16" fill="{t["node"]}" stroke="{edge}" '
-        f'stroke-width="{1.4 if repo else 1}" filter="url(#sh)"/>',
+        f'stroke-width="{1.4 if repo else 1}"/>',
         f'<path d="M{x + 16} {y + 0.8}H{x + CW - 16}" stroke="{t["node_hi"]}" stroke-width="1.2"/>',
     ]
     if n.get("hero"):
@@ -285,9 +298,12 @@ def hero(theme, projects, now):
     for a, b, label, duration, delay in EDGES:
         d, (mx, my) = curve(a, b)
         lines.append(f'<path d="{d}" fill="none" stroke="{t["line"]}" stroke-width="1.5" opacity=".85"/>')
+        timing = f"animation-duration:{duration}s;animation-delay:{delay}s;animation-iteration-count:{times(duration)}"
         packets.append(
+            f'<path class="pk" d="{d}" pathLength="100" fill="none" stroke="{t["packet"]}" stroke-width="8" '
+            f'stroke-opacity=".18" stroke-linecap="round" style="{timing}"/>'
             f'<path class="pk" d="{d}" pathLength="100" fill="none" stroke="{t["packet"]}" stroke-width="3" '
-            f'stroke-linecap="round" style="animation-duration:{duration}s;animation-delay:{delay}s"/>'
+            f'stroke-linecap="round" style="{timing}"/>'
         )
         w = text_width(MONO, label, 10.5) + 16
         labels.append(
@@ -308,22 +324,19 @@ def hero(theme, projects, now):
         + "".join(labels)
     )
     css = (
-        ".pk{stroke-dasharray:5 95;stroke-dashoffset:100;animation:flow linear infinite;filter:url(#glow)}"
-        "@keyframes flow{to{stroke-dashoffset:0}}"
-        ".beat{opacity:0;transform-box:fill-box;transform-origin:center;animation:beat 2.6s ease-out infinite}"
+        ".pk{stroke-dasharray:5 95;opacity:0;animation-name:flow;animation-timing-function:linear}"
+        "@keyframes flow{from{stroke-dashoffset:100;opacity:1}to{stroke-dashoffset:0;opacity:1}}"
+        ".beat{opacity:0;transform-box:fill-box;transform-origin:center;"
+        f"animation:beat 2.6s ease-out {times(2.6)}}}"
         "@keyframes beat{0%{opacity:.55}100%{opacity:0;transform:scale(1.015)}}"
-        ".live{animation:live 1.6s ease-in-out infinite}@keyframes live{50%{opacity:.25}}"
-    )
-    defs = shadow(t, 10, 12) + (
-        '<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" '
-        'result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
+        f".live{{animation:live 1.6s ease-in-out {times(1.6)}}}@keyframes live{{50%{{opacity:.25}}}}"
     )
     label = (
         f"{NAME.title()}, {ROLE}, {FOCUS}. Diagrama do DockKeeper: VPS monitoradas e o coletor enviam dados "
         f"para a API em Go, que grava no PostgreSQL, transmite logs ao painel por SSE e dispara alertas; "
         f"o GitHub Actions testa tudo na main. {status}."
     )
-    return document(W, H, label, body, [DISPLAY, SANS, SANS_BOLD, MONO, MONO_BOLD], css, defs, NAME)
+    return document(W, H, label, body, [DISPLAY, SANS, SANS_BOLD, MONO, MONO_BOLD], css, display_text=NAME)
 
 
 def intro(theme, projects):
@@ -342,8 +355,9 @@ def intro(theme, projects):
         x = 32 + i * (cw + gap)
         parts.append(
             f'<g class="in" style="animation-delay:{i * 0.08:.2f}s">'
-            f'<rect x="{x:.1f}" y="16" width="{cw:.1f}" height="84" rx="42" fill="{t["node"]}" stroke="{t["stroke"]}" '
-            f'filter="url(#sh)"/><path d="M{x + 42:.1f} 16.8H{x + cw - 42:.1f}" stroke="{t["node_hi"]}" '
+            + drop(x, 16, cw, 84, 42, t["shadow"], t["shadow_op"], 6)
+            + f'<rect x="{x:.1f}" y="16" width="{cw:.1f}" height="84" rx="42" fill="{t["node"]}" stroke="{t["stroke"]}"/>'
+            f'<path d="M{x + 42:.1f} 16.8H{x + cw - 42:.1f}" stroke="{t["node_hi"]}" '
             f'stroke-width="1.2"/><circle cx="{x + 46:.1f}" cy="58" r="22" fill="{t["bg"]}" stroke="{t["line"]}"/>'
             + glyph(icon, x + 37, 49, t["accent"], 1.6)
             + f'<text x="{x + 80:.1f}" y="54" class="gs b" font-size="15" fill="{t["text"]}">{esc(title)}</text>'
@@ -351,7 +365,7 @@ def intro(theme, projects):
             f'fill-opacity="{t["muted_op"]}">{esc(sub)}</text></g>'
         )
     label = "; ".join(f"{title}, {sub}" for _, title, sub in cards)
-    return document(W, 122, label, "".join(parts), [SANS, SANS_BOLD], defs=shadow(t, 6, 7))
+    return document(W, 122, label, "".join(parts), [SANS, SANS_BOLD])
 
 
 # (camada, [(ícone, nome, onde uso)]) — o "onde uso" segue o currículo do vault.
@@ -384,8 +398,10 @@ def stack(theme):
             if x + w > max_x:
                 x, ry = x0, ry + ph + gap
             parts.append(
-                f'<g class="in" style="animation-delay:{i * 0.06:.2f}s"><rect x="{x:.1f}" y="{ry}" width="{w:.1f}" '
-                f'height="{ph}" rx="{ph / 2}" fill="{t["node"]}" stroke="{t["stroke"]}" filter="url(#sh)"/>'
+                f'<g class="in" style="animation-delay:{i * 0.06:.2f}s">'
+                + drop(x, ry, w, ph, ph / 2, t["shadow"], t["shadow_op"], 5)
+                + f'<rect x="{x:.1f}" y="{ry}" width="{w:.1f}" height="{ph}" rx="{ph / 2}" fill="{t["node"]}" '
+                f'stroke="{t["stroke"]}"/>'
                 f'<path d="M{x + ph / 2:.1f} {ry + 0.8}H{x + w - ph / 2:.1f}" stroke="{t["node_hi"]}"/>'
                 f'<svg x="{x + 14:.1f}" y="{ry + 8}" width="16" height="16" viewBox="0 0 24 24">'
                 f'<path d="{ICONS[icon]}" fill="{t["accent"]}"/></svg>'
@@ -405,7 +421,7 @@ def stack(theme):
     label = "Stack por camada. " + " ".join(
         f"{layer}: " + ", ".join(f"{name} ({use})" for _, name, use in items) + "." for layer, items in STACK
     )
-    return document(W, height, label, body, [DISPLAY, SANS, SANS_BOLD], defs=shadow(t, 6, 7), display_text="STACK")
+    return document(W, height, label, body, [DISPLAY, SANS, SANS_BOLD], display_text="STACK")
 
 
 def fmt(n):
@@ -479,7 +495,7 @@ def contributions(theme, calendar):
     css = (
         ".bar{transform-box:fill-box;transform-origin:bottom;animation:grow .9s cubic-bezier(.2,.8,.2,1) both}"
         "@keyframes grow{from{transform:scaleY(0)}}"
-        ".now{animation:grow .9s cubic-bezier(.2,.8,.2,1) both,live 1.6s ease-in-out 1s infinite}"
+        f".now{{animation:grow .9s cubic-bezier(.2,.8,.2,1) both,live 1.6s ease-in-out 1s {times(1.6) - 2}}}"
         "@keyframes live{50%{opacity:.35}}"
     )
     label = "Contribuições nos últimos 12 meses: " + ", ".join(f"{fmt(n)} {label}" for n, label in stats) + "."
@@ -511,8 +527,9 @@ def certs(theme):
         for i in row:
             org, name, when = CERTS[i]
             parts.append(
-                f'<rect x="{x:.1f}" y="{y}" width="{widths[i]:.1f}" height="34" rx="17" fill="{t["node"]}" '
-                f'stroke="{t["stroke"]}" filter="url(#sh)"/>'
+                drop(x, y, widths[i], 34, 17, t["shadow"], t["shadow_op"], 4)
+                + f'<rect x="{x:.1f}" y="{y}" width="{widths[i]:.1f}" height="34" rx="17" fill="{t["node"]}" '
+                f'stroke="{t["stroke"]}"/>'
                 f'<path d="M{x + 12:.1f} {y + 17.5}l3.2 3.2 6-6.6" fill="none" stroke="{t["accent"]}" '
                 f'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
                 f'<text x="{x + 30:.1f}" y="{y + 21.5}" font-size="12.5" fill="{t["text"]}">'
@@ -521,26 +538,28 @@ def certs(theme):
             )
             x += widths[i] + gap
     label = "Certificações: " + "; ".join(f"{org} {name}, {when}" for org, name, when in CERTS) + "."
-    return document(W, 18 + 46 * len(rows), label, "".join(parts), [SANS, SANS_BOLD, MONO], defs=shadow(t, 4, 5))
+    return document(W, 18 + 46 * len(rows), label, "".join(parts), [SANS, SANS_BOLD, MONO])
 
 
 def repo_button(theme, label):
     t = THEMES[theme]
     w = text_width(SANS_BOLD, label, 14.5) + 76
     body = (
-        f'<rect x="8" y="6" width="{w:.1f}" height="40" rx="20" fill="{t["node"]}" stroke="{t["line"]}" '
-        f'filter="url(#sh)"/>' + glyph("branch", 24, 17, t["accent"], 1.6)
+        drop(8, 6, w, 40, 20, t["shadow"], t["shadow_op"], 5)
+        + f'<rect x="8" y="6" width="{w:.1f}" height="40" rx="20" fill="{t["node"]}" stroke="{t["line"]}"/>'
+        + glyph("branch", 24, 17, t["accent"], 1.6)
         + f'<text x="50" y="31" class="gs b" font-size="14.5" fill="{t["text"]}">{esc(label)}</text>'
         f'<path d="M{w - 14:.1f} 25.5l5-5m-4 0h4v4" fill="none" stroke="{t["accent"]}" stroke-width="1.5" '
         f'stroke-linecap="round"/>'
     )
-    return document(w + 16, 56, f"Repositório {label}", body, [SANS_BOLD], defs=shadow(t, 6, 5))
+    return document(w + 16, 56, f"Repositório {label}", body, [SANS_BOLD])
 
 
 def contact_button(icon, label):
     w = text_width(SANS_BOLD, label, 15) + 74
     body = (
-        f'<rect x="8" y="6" width="{w:.1f}" height="44" rx="22" fill="url(#g)" filter="url(#sh)"/>'
+        drop(8, 6, w, 44, 22, "#000", 0.35, 6)
+        + f'<rect x="8" y="6" width="{w:.1f}" height="44" rx="22" fill="url(#g)"/>'
         f'<rect x="8.5" y="6.5" width="{w - 1:.1f}" height="43" rx="21.5" fill="none" stroke="#9aa560" '
         f'stroke-opacity=".45"/>' + glyph(icon, 30, 19, "#ecede7", 1.6)
         + f'<text x="58" y="33.5" class="gs b" font-size="15" fill="#ecede7">{esc(label)}</text>'
@@ -548,8 +567,6 @@ def contact_button(icon, label):
     defs = (
         '<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5f6a2c"/>'
         '<stop offset="1" stop-color="#3e4519"/></linearGradient>'
-        '<filter id="sh" x="-20%" y="-30%" width="140%" height="190%"><feDropShadow dx="0" dy="6" '
-        'stdDeviation="5" flood-color="#000" flood-opacity=".35"/></filter>'
     )
     return document(w + 16, 60, label, body, [SANS_BOLD], defs=defs)
 

@@ -89,6 +89,14 @@ class RenderTest(unittest.TestCase):
             if "@keyframes" in svg:
                 self.assertIn("@media (prefers-reduced-motion:reduce)", svg, name)
 
+    def test_no_animation_runs_forever(self):
+        for name, svg in render.all_assets(PROJECTS, CALENDAR, NOW).items():
+            self.assertNotIn("infinite", svg, name)
+
+    def test_shadows_are_drawn_without_svg_filters(self):
+        for name, svg in render.all_assets(PROJECTS, CALENDAR, NOW).items():
+            self.assertNotIn("<filter", svg, name)
+
     def test_text_uses_embedded_fonts(self):
         for name, svg in render.all_assets(PROJECTS, CALENDAR, NOW).items():
             self.assertIn("data:font/woff2;base64,", svg, name)
